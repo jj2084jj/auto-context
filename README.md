@@ -1,6 +1,6 @@
 <div align="center">
 
-<!-- <img src="assets/logo.png" width="120" alt="ctx-guard logo" /> -->
+<img width="120" height="120" alt="ctx-guard logo" src="https://github.com/user-attachments/assets/5ab3242c-1aa9-4649-9762-6fc41609325f" />
 
 # ctx-guard
 
