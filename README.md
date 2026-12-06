@@ -1,8 +1,8 @@
 <div align="center">
 
-<img width="120" height="120" alt="ctx-guard logo" src="https://github.com/user-attachments/assets/5ab3242c-1aa9-4649-9762-6fc41609325f" />
+<img width="120" height="120" alt="auto-context logo" src="https://github.com/user-attachments/assets/5ab3242c-1aa9-4649-9762-6fc41609325f" />
 
-# ctx-guard
+# auto-context
 
 **70% 컨텍스트 자동 압축 & 크로스 에이전트 맥락 브리지**
 
@@ -21,7 +21,7 @@ AI 코딩 CLI(`claude`, `codex`, `agy`, `raon` 등)가 **컨텍스트 한계의 
 - **경로 B: PTY/ConPTY 터미널 래퍼 (`wrap`)** — OAuth 구독 로그인 등으로 프록시를 우회하는 CLI(`agy` 등)를 가상 터미널로 감싸 실행합니다. 출력 스트림의 70% 도달 신호 또는 누적 바이트 임계치 + 입력 유휴(Idle) 상태를 감지해 `/compact`와 5단계 요약 지시어를 자동 주입합니다.
 - **5단계 핵심 요약 강제** — 압축 시 불필요한 로그는 걷어내고 반드시 아래 5개 섹션만 남깁니다.
   `① 현재 목표` · `② 수정된 파일 경로 및 핵심 변경점` · `③ 확정된 결정사항/제약조건` · `④ 미해결 에러 및 다음 액션` · `⑤ 폐기된 시도`
-- **크로스 에이전트 MCP 공유 (`mcp`)** — 요약본을 Git 루트(또는 PWD) 해시 기준 `~/.ctx-guard/projects/<hash>.md`에 저장합니다. 표준 stdio MCP 서버로 동작해 어떤 AI CLI를 새로 켜든 최신 맥락을 바로 조회·갱신합니다.
+- **크로스 에이전트 MCP 공유 (`mcp`)** — 요약본을 Git 루트(또는 PWD) 해시 기준 `~/.auto-context/projects/<hash>.md`에 저장합니다. 표준 stdio MCP 서버로 동작해 어떤 AI CLI를 새로 켜든 최신 맥락을 바로 조회·갱신합니다.
 - **원클릭 자동 설치 (`install`)** — macOS(`LaunchAgents`, `~/.zshrc`)와 Windows(작업 스케줄러 `CtxGuardDaemon`, PowerShell `$PROFILE`, 사용자 환경변수)는 물론 `~/.claude.json`, `~/.gemini/settings.json` 등 전역 MCP 설정까지 기존 파일 백업 후 자동 등록합니다.
 - **단일 Rust 바이너리, zero runtime** — Electron이나 Node 런타임 없이 네이티브로 가볍게 상주합니다.
 
@@ -33,7 +33,7 @@ AI 코딩 CLI(`claude`, `codex`, `agy`, `raon` 등)가 **컨텍스트 한계의 
 git clone [https://github.com/jj2084jj/auto-context.git](https://github.com/jj2084jj/auto-context.git)
 cd auto-context
 cargo build --release
-./target/release/ctx-guard install && source ~/.zshrc
+./target/release/auto-context install && source ~/.zshrc
 ```
 
 ### Windows (PowerShell)
@@ -42,7 +42,7 @@ cargo build --release
 git clone [https://github.com/jj2084jj/auto-context.git](https://github.com/jj2084jj/auto-context.git)
 cd auto-context
 cargo build --release
-.\target\release\ctx-guard.exe install
+.\target\release\auto-context.exe install
 . $PROFILE
 ```
 
@@ -50,13 +50,13 @@ cargo build --release
 
 | 커맨드 | 설명 |
 | :--- | :--- |
-| `ctx-guard daemon` | 로컬 HTTP 리버스 프록시 데몬 실행 (`127.0.0.1:8787`) |
-| `ctx-guard mcp` | 표준 stdio MCP 서버 실행 (프로젝트 맥락 조회/갱신 툴 & 리소스) |
-| `ctx-guard wrap <cli>` | PTY/ConPTY 래퍼로 CLI 실행 (70% 감지 및 Idle 시 `/compact` 자동 주입) |
-| `ctx-guard install` | 설정, 백그라운드 데몬, 쉘 래퍼, 전역 MCP 원클릭 설치 |
-| `ctx-guard status` | 데몬 상태, 누적 압축 횟수, 현재 프로젝트 맥락 파일 확인 |
-| `ctx-guard pause` / `resume` | 프록시 중계는 유지한 채 자동 압축만 일시정지 / 재개 |
-| `ctx-guard uninstall` | 백그라운드 서비스, 쉘 래퍼, MCP 등록 깔끔하게 제거 |
+| `auto-context daemon` | 로컬 HTTP 리버스 프록시 데몬 실행 (`127.0.0.1:8787`) |
+| `auto-context mcp` | 표준 stdio MCP 서버 실행 (프로젝트 맥락 조회/갱신 툴 & 리소스) |
+| `auto-context wrap <cli>` | PTY/ConPTY 래퍼로 CLI 실행 (70% 감지 및 Idle 시 `/compact` 자동 주입) |
+| `auto-context install` | 설정, 백그라운드 데몬, 쉘 래퍼, 전역 MCP 원클릭 설치 |
+| `auto-context status` | 데몬 상태, 누적 압축 횟수, 현재 프로젝트 맥락 파일 확인 |
+| `auto-context pause` / `resume` | 프록시 중계는 유지한 채 자동 압축만 일시정지 / 재개 |
+| `auto-context uninstall` | 백그라운드 서비스, 쉘 래퍼, MCP 등록 깔끔하게 제거 |
 
 ## 동작 구조
 
@@ -65,13 +65,13 @@ cargo build --release
          │               │
          │ (API 요청)     │ (OAuth / 대화형 TUI)
          ▼               ▼
-   ctx-guard daemon    ctx-guard wrap (PTY / ConPTY)
+   auto-context daemon    auto-context wrap (PTY / ConPTY)
    (127.0.0.1:8787)    (70% 신호 + Idle 감지 → /compact)
          │               │
          └───────┬───────┘
                  ▼
-    ~/.ctx-guard/projects/<hash>.md  (5단계 핵심 요약)
+    ~/.auto-context/projects/<hash>.md  (5단계 핵심 요약)
                  │
                  ▼
-          ctx-guard mcp (stdio)  ──▶  모든 새 AI CLI 세션에서 즉시 이어받기
+          auto-context mcp (stdio)  ──▶  모든 새 AI CLI 세션에서 즉시 이어받기
 ```
