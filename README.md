@@ -17,13 +17,13 @@ AI 코딩 CLI(`claude`, `codex`, `agy`, `raon` 등)가 **컨텍스트 한계의 
 
 ## 주요 기능
 
-- **경로 A: 로컬 HTTP 리버스 프록시 (`daemon`)** — `127.0.0.1:8787`에서 Anthropic · OpenAI · Gemini API 요청을 SSE 스트리밍까지 투명하게 중계합니다. 모델 최대 컨텍스트 대비 70% 이상 도달 시 오래된 대화와 긴 `tool_result`를 경량 LLM(Haiku / GPT-4o-mini / Gemini Flash)으로 즉시 압축해 교체 전송합니다.
-- **경로 B: PTY/ConPTY 터미널 래퍼 (`wrap`)** — OAuth 구독 로그인 등으로 프록시를 우회하는 CLI(`agy` 등)를 가상 터미널로 감싸 실행합니다. 출력 스트림의 70% 도달 신호 또는 누적 바이트 임계치 + 입력 유휴(Idle) 상태를 감지해 `/compact`와 5단계 요약 지시어를 자동 주입합니다.
-- **5단계 핵심 요약 강제** — 압축 시 불필요한 로그는 걷어내고 반드시 아래 5개 섹션만 남깁니다.
+- **경로 A: 로컬 HTTP 리버스 프록시 (`daemon`)**  -  `127.0.0.1:8787`에서 Anthropic · OpenAI · Gemini API 요청을 SSE 스트리밍까지 투명하게 중계합니다. 모델 최대 컨텍스트 대비 70% 이상 도달 시 오래된 대화와 긴 `tool_result`를 경량 LLM(Haiku / GPT-4o-mini / Gemini Flash)으로 즉시 압축해 교체 전송합니다.
+- **경로 B: PTY/ConPTY 터미널 래퍼 (`wrap`)**  -  OAuth 구독 로그인 등으로 프록시를 우회하는 CLI(`agy` 등)를 가상 터미널로 감싸 실행합니다. 출력 스트림의 70% 도달 신호 또는 누적 바이트 임계치 + 입력 유휴(Idle) 상태를 감지해 `/compact`와 5단계 요약 지시어를 자동 주입합니다.
+- **5단계 핵심 요약 강제**  -  압축 시 불필요한 로그는 걷어내고 반드시 아래 5개 섹션만 남깁니다.
   `① 현재 목표` · `② 수정된 파일 경로 및 핵심 변경점` · `③ 확정된 결정사항/제약조건` · `④ 미해결 에러 및 다음 액션` · `⑤ 폐기된 시도`
-- **크로스 에이전트 MCP 공유 (`mcp`)** — 요약본을 Git 루트(또는 PWD) 해시 기준 `~/.auto-context/projects/<hash>.md`에 저장합니다. 표준 stdio MCP 서버로 동작해 어떤 AI CLI를 새로 켜든 최신 맥락을 바로 조회·갱신합니다.
-- **원클릭 자동 설치 (`install`)** — macOS(`LaunchAgents`, `~/.zshrc`)와 Windows(작업 스케줄러 `CtxGuardDaemon`, PowerShell `$PROFILE`, 사용자 환경변수)는 물론 `~/.claude.json`, `~/.gemini/settings.json` 등 전역 MCP 설정까지 기존 파일 백업 후 자동 등록합니다.
-- **단일 Rust 바이너리, zero runtime** — Electron이나 Node 런타임 없이 네이티브로 가볍게 상주합니다.
+- **크로스 에이전트 MCP 공유 (`mcp`)**  -  요약본을 Git 루트(또는 PWD) 해시 기준 `~/.auto-context/projects/<hash>.md`에 저장합니다. 표준 stdio MCP 서버로 동작해 어떤 AI CLI를 새로 켜든 최신 맥락을 바로 조회·갱신합니다.
+- **원클릭 자동 설치 (`install`)**  -  macOS(`LaunchAgents`, `~/.zshrc`)와 Windows(작업 스케줄러 `CtxGuardDaemon`, PowerShell `$PROFILE`, 사용자 환경변수)는 물론 `~/.claude.json`, `~/.gemini/settings.json` 등 전역 MCP 설정까지 기존 파일 백업 후 자동 등록합니다.
+- **단일 Rust 바이너리, zero runtime**  -  Electron이나 Node 런타임 없이 네이티브로 가볍게 상주합니다.
 
 ## 빌드 및 설치
 
